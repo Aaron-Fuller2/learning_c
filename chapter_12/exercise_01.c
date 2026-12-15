@@ -1,44 +1,37 @@
-
-//Revise the program to use a pointer instead of an integer to keep track of the current position in the array.
+// Revise the program to use a pointer instead of an integer to keep track of the current position in the array.
 
 #include <stdio.h>
+#define N 10
 
-#define SIZE 100
+void reversal(char *ptr, char arr[]);
 
-void print_reverse(const int *start, const int *end);
-
-int main (void)
+int main(void)
 {
-    int arr[SIZE];
-    int *ptr;
+    char arr_of_chars[N];
     char ch;
-    printf("Enter a message: ");
+    //int counter = 0; //This is what I assume they want converted to a pointer.
+    char *ptr = arr_of_chars;
 
-    ptr = arr;
+    printf("Enter a message: ");
 
     while ((ch = getchar()) != '\n')
     {
+        //arr_of_chars[counter++] = ch;
         *ptr = ch;
         ptr++;
     }
 
-
-    print_reverse(arr, ptr);
+    reversal(ptr, arr_of_chars);
 
     return 0;
 }
 
-void print_reverse(const int *start, const int *end)
+void reversal(char *ptr, char arr[])
 {
-    printf("The arr in reverse is: ");
-
-    while (end > start)
+    printf("Reversal is: ");
+    for (ptr--; ptr >= arr; ptr--)
     {
-        end--;
-        printf("%c", *end);
+        printf("%c", *ptr);
     }
-    
     printf("\n");
 }
-
-

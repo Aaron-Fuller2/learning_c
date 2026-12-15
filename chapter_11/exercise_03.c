@@ -1,18 +1,21 @@
 #include <stdio.h>
 
-void reduce(int numerator, int denominator,
+void reduce(int numerator,
+            int denominator,
             int *reduced_numerator,
             int *reduced_denominator);
 
 int main(void)
 {
-    int numerator, denominator;
-    int reduced_numerator, reduced_denominator;
+    int m, n;
+    int reduced_numerator;
+    int reduced_denominator;
 
     printf("Enter a fraction: ");
-    scanf("%d/%d", &numerator, &denominator);
+    scanf("%d/%d", &m, &n);
 
-    reduce(numerator, denominator,
+    reduce(m,
+           n,
            &reduced_numerator,
            &reduced_denominator);
 
@@ -23,7 +26,8 @@ int main(void)
     return 0;
 }
 
-void reduce(int numerator, int denominator,
+void reduce(int numerator,
+            int denominator,
             int *reduced_numerator,
             int *reduced_denominator)
 {
